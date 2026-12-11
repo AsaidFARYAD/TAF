@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMGC Multiplex – Booking App</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#0b0b12 url(../assets/img/hall-dark.jpg) center/cover fixed;color:#fff;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(11,11,18,.97) 30%,rgba(11,11,18,.75));z-index:-1}
+a{color:inherit;text-decoration:none}
+.layout{display:grid;grid-template-columns:1fr 410px 1fr;gap:40px;align-items:center;max-width:1300px;margin:auto;padding:30px 24px;min-height:calc(100vh - 44px)}
+.side h1{font-size:44px;line-height:1.05;font-weight:800}
+.side h1 span{color:#ff3b47}
+.side p{color:#a9a9b8;margin:16px 0 24px;line-height:1.6}
+.pt{display:flex;gap:12px;margin:14px 0;align-items:flex-start}
+.pt i{font-style:normal;width:40px;height:40px;border-radius:12px;background:rgba(255,59,71,.15);display:grid;place-items:center;flex:none}
+.pt b{display:block}.pt small{color:#a9a9b8}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px}
+.stat b{font-size:30px;color:#ff3b47;display:block}.stat small{color:#a9a9b8}
+/* phone */
+.phone{width:390px;height:800px;border-radius:52px;background:#000;padding:12px;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 2px #333,inset 0 0 0 2px #222;position:relative;margin:auto}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:#000;border-radius:20px;z-index:10}
+.scr{width:100%;height:100%;border-radius:42px;overflow:hidden;background:#f5f5f8;color:#15151c;position:relative;display:flex;flex-direction:column}
+.sb{height:48px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 28px 6px;font-size:13px;font-weight:700;flex:none}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:90px}
+.view::-webkit-scrollbar{display:none}
+.tab{position:absolute;left:12px;right:12px;bottom:12px;height:66px;background:#15151c;border-radius:24px;display:flex;justify-content:space-around;align-items:center;z-index:5}
+.tab button{all:unset;cursor:pointer;color:#777;font-size:11px;text-align:center;font-weight:600;width:60px}
+.tab button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.tab button.on{color:#fff}.tab button.on i{transform:scale(1.15)}
+.pd{padding:0 18px}
+.hi{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 14px}
+.hi small{color:#888;font-size:12px}.hi b{font-size:19px}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff3b47,#7b2cbf);display:grid;place-items:center;color:#fff;font-weight:800}
+.search{margin:0 18px 16px;background:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;color:#999;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.search input{border:0;outline:0;font:inherit;flex:1;background:none}
+.ban{margin:0 18px;height:170px;border-radius:22px;overflow:hidden;position:relative;background-size:cover;background-position:center;color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.ban:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 70%)}
+.ban>*{position:relative}.ban small{color:#ffd166;font-weight:800;font-size:11px;letter-spacing:1px}.ban b{font-size:22px;line-height:1.1}
+.bdots{display:flex;gap:5px;justify-content:center;margin:10px 0 4px}.bdots i{width:6px;height:6px;border-radius:9px;background:#ccc}.bdots i.on{width:18px;background:#ff3b47}
+.sec{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 10px}
+.sec b{font-size:17px}.sec a{color:#ff3b47;font-size:13px;font-weight:700}
+.cats{display:flex;gap:8px;padding:0 18px;overflow-x:auto;scrollbar-width:none}
+.cats button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;background:#fff;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.cats button.on{background:#15151c;color:#fff}
+.hs{display:flex;gap:14px;overflow-x:auto;padding:4px 18px 8px;scrollbar-width:none}
+.hs .c{flex:0 0 140px;cursor:pointer}
+.hs .c small{display:block;color:#888;font-size:11px;margin-top:6px}
+.hs .c b{font-size:13px;display:block;margin-top:2px}
+.offer{margin:8px 18px;border-radius:18px;padding:16px;background:linear-gradient(120deg,#ff3b47,#7b2cbf);color:#fff;display:flex;gap:14px;align-items:center}
+.offer i{font-style:normal;font-size:32px}
+/* detail */
+.dh{height:330px;position:relative;background-size:cover;background-position:center;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.dh:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#f5f5f8 2%,rgba(0,0,0,.4) 40%,rgba(0,0,0,.3))}
+.dh>*{position:relative}
+.back{position:absolute;top:10px;left:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.25);backdrop-filter:blur(6px);border:0;color:#fff;font-size:18px;cursor:pointer;z-index:2}
+.dh h2{color:#15151c;font-size:26px;line-height:1.1}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.pills span{background:#fff;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.cta{all:unset;cursor:pointer;display:block;text-align:center;background:#ff3b47;color:#fff;font-weight:800;padding:15px;border-radius:16px;margin:16px 18px;box-shadow:0 10px 24px rgba(255,59,71,.35)}
+.cast{display:flex;gap:12px;overflow-x:auto;padding:0 18px;scrollbar-width:none}
+.cast div{text-align:center;font-size:11px;color:#666;flex:none}
+.cast i{display:block;width:56px;height:56px;border-radius:50%;margin-bottom:4px;background:linear-gradient(135deg,#ddd,#bbb)}
+/* booking theme */
+.bkwrap{padding:4px 16px 20px;--bk-bg:#f5f5f8;--bk-card:#fff;--bk-line:#e3e3ea;--bk-txt:#15151c;--bk-mut:#888;--bk-ac:#ff3b47;--bk-ac-txt:#fff}
+.bkwrap .bk-mv{grid-template-columns:1fr 1fr}
+.tk{margin:10px 18px;background:#fff;border-radius:18px;display:flex;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.tk .gp{width:90px;flex:none;border-radius:0;aspect-ratio:auto;padding:8px}
+.tk .gp .gp-t{font-size:11px}
+.tk .i{padding:14px;font-size:13px;flex:1}.tk .i b{display:block;font-size:15px}.tk .i small{color:#888}
+.pts{margin:0 18px;border-radius:22px;padding:20px;background:#15151c;color:#fff;position:relative;overflow:hidden}
+.pts:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(#ff3b47,transparent 70%)}
+.pts b{font-size:34px}
+.bar{height:8px;background:#333;border-radius:9px;margin:12px 0 6px;overflow:hidden}.bar i{display:block;height:100%;width:64%;background:linear-gradient(90deg,#ff3b47,#ffd166)}
+.menu{margin:16px 18px;background:#fff;border-radius:18px;overflow:hidden}
+.menu a,.menu div{display:flex;justify-content:space-between;padding:15px 16px;border-bottom:1px solid #f0f0f4;font-size:14px;font-weight:600}
+.empty{text-align:center;color:#888;padding:40px 30px;font-size:14px}
+.qrbox{display:inline-block;padding:16px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ribbon{text-align:center;color:#666;font-size:12px;padding:10px}
+@media(max-width:1100px){.layout{grid-template-columns:1fr;gap:30px}.side{text-align:center}.side.r{display:none}.pt{max-width:440px;margin:14px auto;text-align:left}}
+@media(max-width:480px){.layout{padding:0}.phone{width:100%;height:calc(100vh - 44px);border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0}.notch,.side{display:none}}
+</style>
+</head>
+<body>
+<script src="../assets/data.js"></script>
+<script src="../assets/booking.js"></script>
+<script src="../assets/switcher.js" data-current="booking"></script>
+<div class="layout">
+  <div class="side">
+    <h1>Book a seat in <span>60 seconds</span></h1>
+    <p>A mobile-first booking website that feels like an app. No more calls and queues – customers pick the movie, choose seats, add popcorn and pay with JazzCash or Easypaisa.</p>
+    <div class="pt"><i>🎟</i><div><b>Live seat map</b><small>Customers see free and booked seats in real time.</small></div></div>
+    <div class="pt"><i>📱</i><div><b>JazzCash · Easypaisa · Card</b><small>Or "reserve & pay at counter" option.</small></div></div>
+    <div class="pt"><i>💬</i><div><b>WhatsApp e-ticket with QR</b><small>Scanned at the door – zero paper.</small></div></div>
+    <div class="pt"><i>⭐</i><div><b>Loyalty points</b><small>Every ticket earns points → free movies.</small></div></div>
+  </div>
+  <div class="phone"><div class="notch"></div><div class="scr">
+    <div class="sb"><span id="clock">9:41</span><span>📶 🔋</span></div>
+    <div class="view" id="view"></div>
+    <div class="tab" id="tab">
+      <button data-t="home" class="on"><i>🏠</i>Home</button><button data-t="book"><i>🎟</i>Book</button><button data-t="tickets"><i>🎫</i>Tickets</button><button data-t="me"><i>👤</i>Profile</button>
+    </div>
+  </div></div>
+  <div class="side r">
+    <div class="stat"><div><b>24/7</b><small>Online bookings, even when the counter is closed</small></div><div><b>+40%</b><small>Typical rise in advance sales with online booking*</small></div><div><b>0</b><small>Phone calls needed to reserve seats</small></div><div><b>📊</b><small>Owner sees every sale in the admin dashboard</small></div></div>
+    <p style="font-size:12px;color:#777;margin-top:12px">*Illustrative figure for the pitch. Prototype by TAF – sample prices & listings.</p>
+  </div>
+</div>
+<script>
+const D=IMGC,B='../',V=document.getElementById('view');
+const tickets=[];let tab='home',cat='All',bIdx=0,bk=null;
+const now=new Date();clock.textContent=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+function setTab(t){tab=t;document.querySelectorAll('#tab button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render()}
+document.getElementById('tab').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
+const banners=D.movies.slice(0,3);
+function render(movieId){V.scrollTop=0;
+ if(tab==='home'){const b=banners[bIdx],cats=['All','3D','Action','Family','Punjabi'];
+  const list=D.movies.filter(m=>m.status!=='soon'&&(cat==='All'||m.format===cat||m.genre.includes(cat)||m.lang.includes(cat)));
+  V.innerHTML=`<div class="hi"><div><small>Assalam o Alaikum 👋</small><br><b>What's on at IMGC?</b></div><div class="av">A</div></div>
+  <div class="search">🔍<input placeholder="Search movies…" oninput="srch(this.value)"></div>
+  <div class="ban" style="background-image:linear-gradient(135deg,${b.c2}88,${b.c1}88),url(${B+b.img})" onclick="detail('${b.id}')"><small>${b.status==='advance'?'ADVANCE BOOKING':'NOW SHOWING'}</small><b>${b.title}</b><span style="font-size:12px;opacity:.85">${b.format} · ${b.genre}</span></div>
+  <div class="bdots">${banners.map((_,i)=>`<i class="${i===bIdx?'on':''}"></i>`).join('')}</div>
+  <div class="cats">${cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}</div>
+  <div class="sec"><b>Now Showing</b><a onclick="setTab('book')">See all</a></div>
+  <div class="hs" id="hs">${list.map(m=>`<div class="c" onclick="detail('${m.id}')">${D.poster(m,B)}<b>${m.title}</b><small>★ ${m.score} · ${m.dur}</small></div>`).join('')||'<div class="empty">No movies in this category</div>'}</div>
+  <div class="offer"><i>🍿</i><div><b>Tuesday Deal</b><br><small>Free regular popcorn with every 3D ticket (sample offer)</small></div></div>
+  <div class="sec"><b>Coming Soon</b></div>
+  <div class="hs">${D.movies.filter(m=>m.status!=='now').map(m=>`<div class="c" onclick="detail('${m.id}')">${D.poster(m,B)}<b>${m.title}</b><small>${m.release}</small></div>`).join('')}</div>`}
+ else if(tab==='detail'){const m=D.movies.find(x=>x.id===movieId);
+  V.innerHTML=`<div class="dh" style="background-image:linear-gradient(135deg,${m.c2}88,${m.c1}aa),url(${B+m.img})"><button class="back" onclick="setTab('home')">‹</button><h2>${m.title}</h2></div>
+  <div class="pd"><div class="pills"><span>${m.format}</span><span>${m.rating}</span><span>⏱ ${m.dur}</span><span>★ ${m.score}</span><span>${m.lang}</span></div>
+  <p style="color:#555;font-size:14px;line-height:1.6">${m.plot}</p>
+  <div class="sec" style="padding:16px 0 10px"><b>Today's shows</b></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${D.timesFor(now).map(t=>`<span style="background:#fff;padding:8px 12px;border-radius:10px;font-weight:700;font-size:13px">${t}</span>`).join('')}</div>
+  <div class="sec" style="padding:16px 0 10px"><b>Cast & Crew</b></div></div>
+  <div class="cast">${['Lead','Hero','Villain','Director','Music'].map(x=>`<div><i></i>${x}</div>`).join('')}</div>
+  ${m.status==='soon'?`<a class="cta" style="background:#15151c" target="_blank" href="${D.wa('Notify me for '+m.title)}">🔔 Notify me on WhatsApp</a>`:`<button class="cta" onclick="startBook('${m.id}')">🎟 Book Tickets</button>`}`}
+ else if(tab==='book'){V.innerHTML=`<div class="hi"><b>Book Tickets</b></div><div class="bkwrap" id="bk"></div>`;
+  bk=IMGCBooking.mount(document.getElementById('bk'),{base:B,onDone:s=>tickets.unshift(s)});if(movieId)bk.go(movieId)}
+ else if(tab==='tickets'){V.innerHTML=`<div class="hi"><b>My Tickets</b></div>`+(tickets.length?tickets.map(t=>`<div class="tk">${D.poster(t.movie,B)}<div class="i"><b>${t.movie.title}</b><small>${D.days()[t.day].num} ${D.days()[t.day].mon} · ${t.time}</small><br>Seats: <b style="display:inline;font-size:13px">${t.seats.join(', ')}</b><br><small>Paid ${D.rs(t.total)} · ✅ Confirmed</small></div></div>`).join(''):`<div class="empty">🎫<br><br>No tickets yet.<br>Book a movie and your e-ticket will appear here.<br><br><button class="cta" style="margin:0" onclick="setTab('book')">Book now</button></div>`)}
+ else{V.innerHTML=`<div class="hi"><b>Profile</b></div>
+  <div class="pd" style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="av" style="width:60px;height:60px;font-size:22px">A</div><div><b>Ali Raza</b><br><small style="color:#888">0300-0000000 · Gold Member</small></div></div>
+  <div class="pts"><small style="opacity:.7">IMGC Rewards</small><br><b>640</b> pts<div class="bar"><i></i></div><small style="opacity:.7">360 pts more for a FREE movie ticket</small></div>
+  <div class="menu"><a>🎁 Gift cards <span>›</span></a><a>🎂 Birthday & private hall booking <span>›</span></a><a>🔔 Notifications <span>›</span></a><a target="_blank" href="tel:03159999389">📞 Call IMGC <span>›</span></a><a target="_blank" href="${D.mapLink}">📍 Directions <span>›</span></a><div>🌐 Language <span>English / اردو</span></div></div>
+  <div class="ribbon">IMGC Multiplex Cinema · Mall-1 Burewala<br>App design by TAF</div>`}
+}
+function detail(id){tab='detail';document.querySelectorAll('#tab button').forEach(b=>b.classList.remove('on'));render(id)}
+function startBook(id){tab='book';document.querySelectorAll('#tab button').forEach(b=>b.classList.toggle('on',b.dataset.t==='book'));render(id)}
+function srch(q){const hs=document.getElementById('hs');q=q.toLowerCase();hs.querySelectorAll('.c').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')}
+setInterval(()=>{if(tab==='home'&&!document.querySelector('.search input:focus')){bIdx=(bIdx+1)%banners.length;const b=banners[bIdx],el=document.querySelector('.ban');if(el){el.style.backgroundImage=`linear-gradient(135deg,${b.c2}88,${b.c1}88),url(${B+b.img})`;el.onclick=()=>detail(b.id);el.querySelector('small').textContent=b.status==='advance'?'ADVANCE BOOKING':'NOW SHOWING';el.querySelector('b').textContent=b.title;el.querySelector('span').textContent=b.format+' · '+b.genre;document.querySelectorAll('.bdots i').forEach((d,i)=>d.classList.toggle('on',i===bIdx))}}},4000);
+render();
+</script>
+</body>
+</html>

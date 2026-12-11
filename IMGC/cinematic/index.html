@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMGC Multiplex – Cinematic</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f5c451;--red:#e50914;--bg:#07070a;--card:#121218;--mut:#9a9aa6}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.disp{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:1.5px;font-weight:400}
+.wrap{max-width:1280px;margin:auto;padding:0 28px}
+header{position:fixed;top:var(--taf,0);left:0;right:0;z-index:40;transition:.3s;padding:18px 0}
+header.solid{background:rgba(7,7,10,.92);backdrop-filter:blur(10px);padding:10px 0;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.hd{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:30px;line-height:1}
+.logo b{color:var(--red)}.logo span{color:var(--gold);font-size:14px;letter-spacing:4px;display:block;font-family:Manrope;font-weight:700}
+nav{display:flex;gap:28px;font-weight:600;font-size:14px;letter-spacing:.5px}
+nav a{opacity:.8}nav a:hover{opacity:1;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.5px;border:0;cursor:pointer;font-family:inherit;transition:.2s}
+.btn.g{background:var(--gold);color:#000}.btn.g:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(245,196,81,.35)}
+.btn.o{background:rgba(255,255,255,.1);color:#fff;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25)}
+.btn.o:hover{background:rgba(255,255,255,.2)}
+/* hero slider */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+.slide.on{opacity:1}
+.slide .bg{position:absolute;inset:-5%;background-size:cover;background-position:center;transform:scale(1.15);transition:transform 8s linear}
+.slide.on .bg{transform:scale(1)}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07070a 8%,rgba(7,7,10,.6) 50%,rgba(7,7,10,.2)),linear-gradient(0deg,#07070a,transparent 40%)}
+.cap{position:absolute;z-index:2;left:0;right:0;bottom:16vh}
+.cap .k{color:var(--gold);font-weight:800;letter-spacing:4px;font-size:13px}
+.cap h1{font-size:clamp(56px,10vw,140px);line-height:.9;margin:12px 0;max-width:900px;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.cap p{max-width:520px;color:#ccc;font-size:17px;line-height:1.6;margin-bottom:28px}
+.cap .meta{display:flex;gap:14px;margin-bottom:18px;font-size:14px;color:#ddd;flex-wrap:wrap}
+.cap .meta span{border:1px solid rgba(255,255,255,.3);padding:4px 10px;border-radius:6px}
+.slide.on .anim{animation:up .9s both}.slide.on .anim:nth-child(2){animation-delay:.12s}.slide.on .anim:nth-child(3){animation-delay:.24s}.slide.on .anim:nth-child(4){animation-delay:.36s}.slide.on .anim:nth-child(5){animation-delay:.48s}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.dots{position:absolute;z-index:3;right:28px;bottom:16vh;display:flex;flex-direction:column;gap:10px}
+.dots button{width:64px;height:90px;border-radius:8px;border:2px solid transparent;background-size:cover;background-position:center;cursor:pointer;opacity:.5;transition:.3s}
+.dots button.on{opacity:1;border-color:var(--gold);transform:scale(1.08)}
+.prog{position:absolute;bottom:0;left:0;height:3px;background:var(--gold);z-index:3;width:0}
+/* marquee */
+.marq{background:var(--gold);color:#000;overflow:hidden;white-space:nowrap;padding:12px 0;font-size:22px}
+.marq div{display:inline-block;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 0}
+.st{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px;gap:20px;flex-wrap:wrap}
+.st h2{font-size:clamp(40px,5vw,64px);line-height:1}
+.st h2 em{font-style:normal;color:var(--gold)}
+.st p{color:var(--mut);max-width:420px}
+.row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 30px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.card{flex:0 0 250px;scroll-snap-align:start;position:relative;cursor:pointer;transition:.35s}
+.card:hover{transform:translateY(-10px) scale(1.03)}
+.card .ov{position:absolute;inset:0;border-radius:12px;background:linear-gradient(0deg,rgba(0,0,0,.95),transparent 60%);opacity:0;transition:.3s;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;gap:10px}
+.card:hover .ov{opacity:1}
+.card .ov .btn{padding:10px 16px;font-size:12px;justify-content:center}
+.card h4{margin-top:12px;font-size:16px}.card small{color:var(--mut)}
+/* feature split */
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.ph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background-size:cover;background-position:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.ph .pl{position:absolute;inset:0;display:grid;place-items:center}
+.ph .pl button{width:86px;height:86px;border-radius:50%;background:rgba(245,196,81,.95);border:0;font-size:30px;cursor:pointer;box-shadow:0 0 0 14px rgba(245,196,81,.2);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 26px rgba(245,196,81,0)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.stats div{background:var(--card);border-radius:16px;padding:20px;border:1px solid #1f1f28}
+.stats b{font-size:44px;color:var(--gold);display:block;line-height:1}
+.stats span{color:var(--mut);font-size:13px}
+/* experiences */
+.exp{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ex{position:relative;height:380px;border-radius:20px;overflow:hidden;background-size:cover;background-position:center;transition:.4s}
+.ex:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 5%,transparent 70%)}
+.ex div{position:absolute;bottom:22px;left:22px;right:22px;z-index:1}
+.ex h3{font-size:36px;line-height:1}.ex p{color:#bbb;font-size:14px;margin-top:6px}
+.ex:hover{transform:translateY(-8px)}
+/* snacks */
+.snk{background:linear-gradient(90deg,rgba(7,7,10,.95) 35%,rgba(7,7,10,.3)),url(../assets/img/popcorn.jpg) center/cover;border-radius:28px;padding:70px 60px}
+.snk ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:14px 40px;margin:24px 0 30px}
+.snk li{display:flex;justify-content:space-between;border-bottom:1px dashed #444;padding-bottom:8px}
+.snk li b{color:var(--gold)}
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv{background:var(--card);border:1px solid #1f1f28;padding:26px;border-radius:18px}
+.rv .s{color:var(--gold);letter-spacing:3px}.rv p{color:#ccc;margin:12px 0 16px;line-height:1.6}.rv b{font-size:14px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.gal div{aspect-ratio:1;background-size:cover;background-position:center;border-radius:12px;filter:grayscale(.4);transition:.3s}
+.gal div:hover{filter:none;transform:scale(1.04)}
+/* cta */
+.cta{text-align:center;background:radial-gradient(circle at 50% 0,rgba(229,9,20,.35),transparent 60%);border-top:1px solid #1a1a22}
+.cta h2{font-size:clamp(48px,7vw,96px);line-height:.95}
+.cta p{color:var(--mut);margin:16px auto 30px;max-width:520px}
+footer{padding:50px 0 30px;border-top:1px solid #1a1a22;color:var(--mut);font-size:14px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:30px}
+.fg h5{color:#fff;margin-bottom:12px;font-size:14px;letter-spacing:1px}
+.fg a{display:block;margin:6px 0}.fg a:hover{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(50px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.tv{width:min(900px,100%);aspect-ratio:16/9;border-radius:16px;overflow:hidden;position:relative;background:#000 center/cover}
+.tv .lt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.55);text-align:center;padding:20px}
+.tv .bar{position:absolute;bottom:0;left:0;height:4px;background:var(--red);animation:bar 12s linear infinite}
+@keyframes bar{from{width:0}to{width:100%}}
+.x{position:absolute;top:20px;right:24px;font-size:30px;background:none;border:0;color:#fff;cursor:pointer}
+.ribbon{position:fixed;left:12px;bottom:12px;z-index:30;font-size:11px;color:#777;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:6px}
+@media(max-width:900px){nav{display:none}.split{grid-template-columns:1fr}.exp{grid-template-columns:1fr 1fr}.rev{grid-template-columns:1fr}.gal{grid-template-columns:repeat(3,1fr)}.fg{grid-template-columns:1fr 1fr}.dots{display:none}.snk{padding:40px 24px}.snk ul{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="../assets/data.js"></script>
+<script src="../assets/switcher.js" data-current="cinematic"></script>
+<header id="hd"><div class="wrap hd">
+  <a href="#" class="logo disp">IMGC <b>MULTIPLEX</b><span>BUREWALA</span></a>
+  <nav><a href="#now">Now Showing</a><a href="#exp">Experience</a><a href="#snacks">Snacks</a><a href="#visit">Visit</a></nav>
+  <a class="btn g" href="#now">🎟 Get Tickets</a>
+</div></header>
+
+<section class="hero" id="hero" style="padding:0"></section>
+<div class="marq disp"><div id="mq"></div></div>
+
+<section id="now"><div class="wrap">
+  <div class="st reveal"><h2 class="disp">Now <em>Showing</em></h2><p>The biggest films of the season, projected in stunning digital 3D at Cinema Mall One.</p></div>
+  <div class="row" id="nowRow"></div>
+  <div class="st reveal" style="margin-top:40px"><h2 class="disp">Coming <em>Soon</em></h2><p>Be the first in Burewala to watch. Advance booking opens early.</p></div>
+  <div class="row" id="soonRow"></div>
+</div></section>
+
+<section style="background:#0b0b10"><div class="wrap split">
+  <div class="ph reveal" style="background-image:url(../assets/img/audience.jpg)"><div class="pl"><button onclick="trailer(0)">▶</button></div></div>
+  <div class="reveal">
+    <div style="color:var(--gold);font-weight:800;letter-spacing:4px;font-size:13px">THE IMGC DIFFERENCE</div>
+    <h2 class="disp" style="font-size:clamp(44px,5vw,72px);line-height:.95;margin:12px 0">Burewala's first 3D luxury digital cinema</h2>
+    <p style="color:#bbb;line-height:1.7">Forget small screens. At IMGC you feel every explosion, every song and every laugh – with crystal-clear digital projection, deep surround sound and a hall built for movie lovers.</p>
+    <div class="stats"><div><b class="disp">3D</b><span>Digital projection</span></div><div><b class="disp">4×</b><span>Shows every day</span></div><div><b class="disp">1.5K+</b><span>Fans on Facebook</span></div></div>
+  </div>
+</div></section>
+
+<section id="exp"><div class="wrap">
+  <div class="st reveal"><h2 class="disp">Choose your <em>experience</em></h2></div>
+  <div class="exp">
+    <div class="ex reveal" style="background-image:url(../assets/img/audience-dark.jpg)"><div><h3 class="disp">3D Digital</h3><p>Glasses on. World off.</p></div></div>
+    <div class="ex reveal" style="background-image:url(../assets/img/seat.jpg)"><div><h3 class="disp">Gold Class</h3><p>Wide seats, best rows, seat service.</p></div></div>
+    <div class="ex reveal" style="background-image:url(../assets/img/hall-red.jpg)"><div><h3 class="disp">Family Shows</h3><p>Weekend matinees for kids.</p></div></div>
+    <div class="ex reveal" style="background-image:url(../assets/img/screen.jpg)"><div><h3 class="disp">Private Hall</h3><p>Birthdays, schools & corporate.</p></div></div>
+  </div>
+</div></section>
+
+<section id="snacks" style="padding-top:20px"><div class="wrap">
+  <div class="snk reveal">
+    <div style="color:var(--gold);font-weight:800;letter-spacing:4px;font-size:13px">SNACK BAR</div>
+    <h2 class="disp" style="font-size:clamp(48px,6vw,84px);line-height:.95">No movie without<br>popcorn.</h2>
+    <ul id="snk"></ul>
+    <a class="btn g" id="snkWa" target="_blank">Pre-order with your ticket</a>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="st reveal"><h2 class="disp">What Burewala <em>says</em></h2></div>
+  <div class="rev">
+    <div class="rv reveal"><div class="s">★★★★★</div><p>“Finally a proper cinema in Burewala! The 3D was amazing, felt like Lahore.”</p><b>— Sample review</b></div>
+    <div class="rv reveal"><div class="s">★★★★★</div><p>“Took the whole family on Sunday. Clean hall, great sound and fresh popcorn.”</p><b>— Sample review</b></div>
+    <div class="rv reveal"><div class="s">★★★★☆</div><p>“Booked on WhatsApp in two minutes. Seats were ready when we arrived.”</p><b>— Sample review</b></div>
+  </div>
+  <div class="gal reveal" style="margin-top:50px">
+    <div style="background-image:url(../assets/img/projector.jpg)"></div><div style="background-image:url(../assets/img/popcorn-bowl.jpg)"></div><div style="background-image:url(../assets/img/hall-dark.jpg)"></div><div style="background-image:url(../assets/img/reels.jpg)"></div><div style="background-image:url(../assets/img/clapper-girl.jpg)"></div><div style="background-image:url(../assets/img/neon.jpg)"></div>
+  </div>
+</div></section>
+
+<section class="cta" id="visit"><div class="wrap reveal">
+  <h2 class="disp">Your seat is <span style="color:var(--gold)">waiting.</span></h2>
+  <p>Cinema Mall One, Burewala · Call <b style="color:#fff">0315-9999389</b> or <b style="color:#fff">0313-9999389</b></p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn g" href="tel:03159999389">📞 Call to Book</a><a class="btn o" id="ctaWa" target="_blank">💬 WhatsApp</a><a class="btn o" id="ctaMap" target="_blank">📍 Directions</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><div class="logo disp" style="font-size:34px">IMGC <b style="color:var(--red)">MULTIPLEX</b></div><p style="margin-top:10px;max-width:320px">First 3D Luxury Digital Cinema in Burewala City. One stop entertainment.</p></div>
+    <div><h5>MOVIES</h5><a href="#now">Now Showing</a><a href="#now">Coming Soon</a><a href="#exp">3D Shows</a></div>
+    <div><h5>VISIT</h5><a href="#visit">Mall-1, Burewala</a><a href="tel:03159999389">0315-9999389</a><a href="mailto:imgccinemas@gmail.com">imgccinemas@gmail.com</a></div>
+    <div><h5>FOLLOW</h5><a id="fb" target="_blank">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span>© 2026 IMGC Multiplex Cinema Burewala</span><span>Crafted by TAF</span></div>
+</div></footer>
+<div class="ribbon">Prototype by TAF · sample content</div>
+
+<div class="modal" id="tm"><button class="x" onclick="tm.classList.remove('on')">✕</button><div class="tv" id="tv"></div></div>
+
+<script>
+const D=IMGC, B='../';
+const feat=D.movies.slice(0,4);
+// hero
+document.getElementById('hero').innerHTML=feat.map((m,i)=>`<div class="slide ${i?'':'on'}"><div class="bg" style="background-image:url(${B+m.img})"></div>
+ <div class="cap"><div class="wrap"><div class="k anim">${m.status==='advance'?'ADVANCE BOOKING OPEN · '+m.release.toUpperCase():'NOW SHOWING AT IMGC'}</div>
+ <h1 class="disp anim">${m.title}</h1>
+ <div class="meta anim"><span>${m.format}</span><span>${m.rating}</span><span>${m.dur}</span><span>★ ${m.score}</span><span>${m.genre}</span></div>
+ <p class="anim">${m.plot}</p>
+ <div class="anim" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn g" target="_blank" href="${D.wa('I want to book tickets for '+m.title)}">🎟 Book Tickets</a><button class="btn o" onclick="trailer(${i})">▶ Watch Trailer</button></div>
+ </div></div></div>`).join('')+`<div class="dots">${feat.map((m,i)=>`<button class="${i?'':'on'}" style="background-image:linear-gradient(135deg,${m.c2}aa,${m.c1}cc),url(${B+m.img})" onclick="go(${i})"></button>`).join('')}</div><div class="prog" id="prog"></div>`;
+let cur=0,timer;
+function go(i){const s=document.querySelectorAll('.slide'),d=document.querySelectorAll('.dots button');s[cur].classList.remove('on');d[cur].classList.remove('on');cur=i;s[cur].classList.add('on');d[cur].classList.add('on');
+ const p=document.getElementById('prog');p.style.transition='none';p.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transition='width 7s linear';p.style.width='100%'}));
+ clearTimeout(timer);timer=setTimeout(()=>go((cur+1)%feat.length),7000)}
+go(0);
+document.getElementById('mq').innerHTML=(' ★ 3D DIGITAL CINEMA ★ AVENGERS: DOOMSDAY – ADVANCE BOOKING OPEN ★ CINEMA MALL ONE BUREWALA ★ 4 SHOWS DAILY ★ CALL 0315-9999389 ').repeat(4);
+const card=m=>`<div class="card">${D.poster(m,B)}<div class="ov"><a class="btn g" target="_blank" href="${D.wa('I want to book tickets for '+m.title)}">Book</a><button class="btn o" onclick="trailer(${D.movies.indexOf(m)})">▶ Trailer</button></div><h4>${m.title}</h4><small>${m.genre} · ${m.dur}</small></div>`;
+document.getElementById('nowRow').innerHTML=D.movies.filter(m=>m.status!=='soon').map(card).join('');
+document.getElementById('soonRow').innerHTML=D.movies.filter(m=>m.status!=='now').map(card).join('');
+document.getElementById('snk').innerHTML=D.snacks.map(s=>`<li><span>${s.emoji} ${s.name}</span><b>${D.rs(s.price)}</b></li>`).join('');
+snkWa.href=D.wa('I want to pre-order snacks with my ticket');ctaWa.href=D.wa();ctaMap.href=D.mapLink;fb.href=D.facebook;
+function trailer(i){const m=D.movies[i];tv.style.backgroundImage=`url(${B+m.img})`;tv.innerHTML=`<div class="lt"><div class="disp" style="font-size:54px">${m.title}</div><p style="color:#ccc;max-width:460px">Official trailer plays here – the cinema pastes a YouTube link in the admin panel and it appears automatically.</p></div><div class="bar"></div>`;tm.classList.add('on')}
+// header + reveal
+addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>60));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

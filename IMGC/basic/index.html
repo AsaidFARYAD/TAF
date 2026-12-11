@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMGC Multiplex Cinema Burewala – Essential</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#d7141f;--pur:#5b2a86;--ink:#1b1d22;--mut:#666b75;--bg:#f6f6f8;--line:#e6e7eb}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+.ribbon{background:#111;color:#bbb;font-size:12px;text-align:center;padding:5px}
+header{position:sticky;top:var(--taf,0);background:#fff;border-bottom:1px solid var(--line);z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo .mk{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--red),var(--pur));color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:.5px}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--mut);margin-top:-4px}
+nav a{margin:0 12px;font-weight:500;color:#444}
+nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:11px 20px;border-radius:10px;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+.btn.out{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.wa{background:#1faa53}
+.hero{position:relative;background:linear-gradient(90deg,rgba(10,10,14,.92),rgba(10,10,14,.55)),url(../assets/img/hall-red.jpg) center/cover;color:#fff;padding:90px 0 80px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.1;font-weight:800;max-width:640px}
+.hero h1 span{color:#ff4b55}
+.hero p{max-width:540px;margin:16px 0 28px;color:#d5d7dd;font-size:17px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;gap:22px;margin-top:40px;flex-wrap:wrap;font-size:14px;color:#ddd}
+.badges b{display:block;font-size:22px;color:#fff}
+section{padding:64px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px;gap:16px;flex-wrap:wrap}
+.sh h2{font-size:30px;font-weight:800}
+.sh p{color:var(--mut)}
+.days{display:flex;gap:8px;overflow:auto;padding-bottom:4px}
+.day{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;text-align:center;cursor:pointer;font-family:inherit;min-width:70px}
+.day b{display:block;font-size:18px}
+.day small{font-size:11px;color:var(--mut)}
+.day.on{background:var(--ink);color:#fff;border-color:var(--ink)}.day.on small{color:#bbb}
+.list{display:grid;gap:18px}
+.mv{display:grid;grid-template-columns:150px 1fr;gap:22px;border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.mv h3{font-size:21px}
+.meta{color:var(--mut);font-size:14px;margin:4px 0 10px}
+.tag{display:inline-block;background:#fdecee;color:var(--red);font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;margin-right:6px}
+.tag.p{background:#efe7f7;color:var(--pur)}
+.times{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.time{border:1.5px solid var(--line);padding:8px 14px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;background:#fff;font-family:inherit}
+.time:hover{border-color:var(--red);color:var(--red)}
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.soon .c{font-size:14px}
+.soon .c b{display:block;margin-top:8px}
+.grey{background:var(--bg)}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.pc h4{font-size:15px;color:var(--mut);font-weight:600}
+.pc .p{font-size:32px;font-weight:800;margin:6px 0}
+.pc ul{list-style:none;color:var(--mut);font-size:14px}
+.pc li:before{content:"✓ ";color:#1faa53;font-weight:700}
+.pc.hl{border:2px solid var(--red)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.ft{display:flex;gap:14px;align-items:flex-start}
+.ft i{font-style:normal;font-size:26px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#fdecee;flex:none}
+.ft p{color:var(--mut);font-size:14px}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:180px 180px;gap:12px}
+.gal div{border-radius:14px;background-size:cover;background-position:center}
+.gal div:first-child{grid-row:span 2}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+.cinfo{display:grid;gap:16px}
+.ci{display:flex;gap:14px;align-items:center;border:1px solid var(--line);padding:16px;border-radius:14px;background:#fff}
+.ci i{font-style:normal;font-size:22px}
+.ci small{color:var(--mut);display:block;font-size:12px}
+iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:16px}
+footer{background:#111;color:#aaa;padding:30px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#1faa53;color:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:30}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50;padding:20px}
+.modal.on{display:grid}
+.box{background:#fff;border-radius:18px;padding:26px;max-width:420px;width:100%}
+.box h3{margin-bottom:6px}.box p{color:var(--mut);font-size:14px;margin-bottom:16px}
+.box .row{display:grid;gap:10px}
+@media(max-width:800px){nav{display:none}.mv{grid-template-columns:100px 1fr}.contact{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;grid-template-rows:140px 140px 140px}.gal div:first-child{grid-column:span 2;grid-row:auto}}
+</style>
+</head>
+<body>
+<script src="../assets/data.js"></script>
+<script src="../assets/switcher.js" data-current="basic"></script>
+<div class="ribbon">Design prototype by TAF · Sample prices & listings</div>
+<header><div class="wrap hd">
+  <a class="logo" href="#"><span class="mk">IMGC</span><span>IMGC Multiplex<small>Cinema Mall One · Burewala</small></span></a>
+  <nav><a href="#shows">Showtimes</a><a href="#soon">Coming Soon</a><a href="#prices">Tickets</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="tel:03159999389">📞 <span>Book Now</span></a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="tag" style="background:#ff4b55;color:#fff">NOW IN 3D</span>
+  <h1>Burewala's first <span>3D luxury</span> digital cinema</h1>
+  <p>Latest Hollywood, Lollywood and Punjabi films on the big screen with crystal-clear digital projection and surround sound. Book your seats in one call.</p>
+  <div class="row"><a class="btn" href="#shows">🎬 See Showtimes</a><a class="btn wa" id="waHero" target="_blank">💬 Book on WhatsApp</a></div>
+  <div class="badges"><div><b>3D</b>Digital Projection</div><div><b>4</b>Shows Daily</div><div><b>Mall-1</b>Burewala</div><div><b>1.5K+</b>Facebook Fans</div></div>
+</div></section>
+
+<section id="shows"><div class="wrap">
+  <div class="sh"><div><h2>Now Showing</h2><p>Pick a day to see show timings</p></div><div class="days" id="days"></div></div>
+  <div class="list" id="list"></div>
+</div></section>
+
+<section id="soon" class="grey"><div class="wrap">
+  <div class="sh"><div><h2>Coming Soon</h2><p>Advance booking opens on Facebook & WhatsApp</p></div></div>
+  <div class="soon" id="soonList"></div>
+</div></section>
+
+<section id="prices"><div class="wrap">
+  <div class="sh"><div><h2>Ticket Prices</h2><p>Simple, clear pricing for every show</p></div></div>
+  <div class="prices" id="priceList"></div>
+</div></section>
+
+<section class="grey"><div class="wrap">
+  <div class="sh"><div><h2>Why IMGC?</h2></div></div>
+  <div class="feat">
+    <div class="ft"><i>🕶️</i><div><b>Real 3D Experience</b><p>Digital 3D projection – the first of its kind in Burewala.</p></div></div>
+    <div class="ft"><i>🔊</i><div><b>Surround Sound</b><p>Powerful audio that puts you inside the movie.</p></div></div>
+    <div class="ft"><i>💺</i><div><b>Comfortable Seats</b><p>Clean, cushioned seating with great view from every row.</p></div></div>
+    <div class="ft"><i>🍿</i><div><b>Snack Bar</b><p>Fresh popcorn, drinks and snacks before every show.</p></div></div>
+  </div>
+  <div class="gal" style="margin-top:36px">
+    <div style="background-image:url(../assets/img/audience.jpg)"></div>
+    <div style="background-image:url(../assets/img/popcorn.jpg)"></div>
+    <div style="background-image:url(../assets/img/seat.jpg)"></div>
+    <div style="background-image:url(../assets/img/screen.jpg)"></div>
+    <div style="background-image:url(../assets/img/projector.jpg)"></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="sh"><div><h2>Visit Us</h2><p>Find us at Cinema Mall One, Burewala</p></div></div>
+  <div class="contact">
+    <div class="cinfo" id="cinfo"></div>
+    <iframe loading="lazy" id="map" title="Map"></iframe>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div>© 2026 IMGC Multiplex Cinema, Burewala · One Stop Entertainment</div><div>Website by <b style="color:#fff">TAF</b></div></div></footer>
+<a class="float" id="waFloat" target="_blank" title="WhatsApp">💬</a>
+
+<div class="modal" id="modal"><div class="box">
+  <h3 id="mT">Book tickets</h3><p id="mP"></p>
+  <div class="row"><a class="btn" id="mCall">📞 Call 0315-9999389</a><a class="btn wa" id="mWa" target="_blank">💬 Send on WhatsApp</a><button class="btn out" onclick="modal.classList.remove('on')">Close</button></div>
+</div></div>
+
+<script>
+const D=IMGC, days=D.days(); let sel=0;
+document.getElementById('waHero').href=D.wa(); document.getElementById('waFloat').href=D.wa();
+document.getElementById('map').src=D.mapEmbed;
+function renderDays(){document.getElementById('days').innerHTML=days.map((d,i)=>`<button class="day ${i===sel?'on':''}" onclick="sel=${i};renderDays();renderList()"><small>${d.label}</small><b>${d.num}</b><small>${d.mon}</small></button>`).join('')}
+function renderList(){const d=days[sel],t=D.timesFor(d.date);
+ document.getElementById('list').innerHTML=D.movies.filter(m=>m.status!=='soon').map(m=>`<div class="mv">${D.poster(m,'../')}<div>
+  <span class="tag">${m.format}</span><span class="tag p">${m.rating}</span>${m.status==='advance'?'<span class="tag" style="background:#e9f8ef;color:#1faa53">ADVANCE BOOKING</span>':''}
+  <h3>${m.title}</h3><div class="meta">${m.genre} · ${m.lang} · ${m.dur}</div><p style="color:#555;font-size:14px">${m.plot}</p>
+  <div class="times">${t.map(x=>`<button class="time" onclick="book('${m.id}','${x}')">${x}</button>`).join('')}</div></div></div>`).join('')}
+function book(id,time){const m=D.movies.find(x=>x.id===id),d=days[sel];
+ mT.textContent=m.title; mP.textContent=`${d.label}, ${d.num} ${d.mon} · ${time} show. Call us or send a WhatsApp message to reserve your seats.`;
+ mCall.href='tel:03159999389'; mWa.href=D.wa(`Assalam o Alaikum! I want to book tickets for ${m.title} on ${d.num} ${d.mon} at ${time}. Number of seats: `); modal.classList.add('on')}
+document.getElementById('soonList').innerHTML=D.movies.filter(m=>m.status==='soon').concat(D.movies.filter(m=>m.status==='advance')).map(m=>`<div class="c">${D.poster(m,'../')}<b>${m.title}</b><span style="color:#666">${m.release}</span></div>`).join('');
+const P=D.prices;
+document.getElementById('priceList').innerHTML=[
+ ['Standard 2D',P.standard,['All regular shows','Comfortable seating','Digital sound']],
+ ['3D Show',P.standard+P.d3extra,['3D glasses included','Latest 3D releases','Best for action films'],1],
+ ['Gold Class',P.gold,['Premium wide seats','Middle rows – best view','Snack delivery to seat']],
+].map(([n,p,f,h])=>`<div class="pc ${h?'hl':''}"><h4>${n}</h4><div class="p">${D.rs(p)}</div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('cinfo').innerHTML=`
+ <a class="ci" href="${D.mapLink}" target="_blank"><i>📍</i><div><small>Address</small>${D.address}</div></a>
+ <a class="ci" href="tel:03159999389"><i>📞</i><div><small>Booking</small>${D.phones.join(' · ')}</div></a>
+ <a class="ci" href="mailto:${D.email}"><i>✉️</i><div><small>Email</small>${D.email}</div></a>
+ <div class="ci"><i>🕑</i><div><small>Show timings</small>Mon–Fri: ${D.showtimes.weekday.join(', ')}<br>Sat–Sun: ${D.showtimes.weekend.join(', ')}</div></div>
+ <a class="ci" href="${D.facebook}" target="_blank"><i>👍</i><div><small>Facebook</small>3D IMGC Multiplex Cinema Burewala</div></a>`;
+renderDays();renderList();
+</script>
+</body>
+</html>

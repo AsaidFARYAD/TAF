@@ -5,6 +5,7 @@ Project prototypes and demos by TAF.
 | Project | Live demo |
 |---|---|
 | CUP2EAT – e-commerce website prototype | https://asaidfaryad.github.io/TAF/CUP2EAT/ |
+| IMGC Multiplex Cinema – 5 website designs | https://asaidfaryad.github.io/TAF/IMGC/ |
 
 ## Adding a new project
 
