@@ -33,7 +33,11 @@
   body.taf-off #taf-sw{transform:translateY(-100%)}
   #taf-pill{position:fixed;top:6px;right:8px;z-index:99999;display:none;background:#4F8CFF;color:#fff;border:0;border-radius:99px;padding:6px 12px;font:700 12px Inter,sans-serif;cursor:pointer}
   body.taf-off #taf-pill{display:block}
-  @media(max-width:700px){#taf-sw .taf-b span{display:none}}`;
+  @media(max-width:700px){#taf-sw .taf-b span{display:none}}
+  #taf-wm{position:fixed;inset:0;z-index:99990;pointer-events:none;overflow:hidden;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Ctext x='50%25' y='50%25' fill='rgba(128,128,128,0.10)' font-family='Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' transform='rotate(-25 210 130)'%3EPROTOTYPE %C2%B7 TAF%3C/text%3E%3C/svg%3E")}
+  #taf-wm span{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(220,30,40,.92);color:#fff;
+    font:800 11px/1 Inter,system-ui,sans-serif;letter-spacing:2px;padding:7px 14px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   function build() {
@@ -42,6 +46,10 @@
       <div class="taf-l">${items.map(i => `<a href="${i.href}" class="${i.id === current ? "on" : ""}">${i.icon} ${i.label}</a>`).join("")}</div>
       <div class="taf-nav"><button title="Previous design (←)" data-d="-1">‹</button><button title="Next design (→)" data-d="1">›</button><button class="taf-hide" title="Hide bar for full-screen demo (H)" data-h>✕</button></div>`;
     document.body.prepend(bar);
+    // Visible "PROTOTYPE" watermark on every page
+    const wm = document.createElement("div"); wm.id = "taf-wm";
+    wm.innerHTML = `<span>PROTOTYPE · DESIGNED BY TAF</span>`;
+    document.body.appendChild(wm);
     const pill = document.createElement("button"); pill.id = "taf-pill"; pill.textContent = "Designs ▾"; document.body.appendChild(pill);
     const go = d => { let i = items.findIndex(x => x.id === current); i = (i + d + items.length) % items.length; location.href = items[i].href; };
     bar.querySelectorAll("[data-d]").forEach(b => b.onclick = () => go(+b.dataset.d));
